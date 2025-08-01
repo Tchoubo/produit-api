@@ -1,4 +1,5 @@
 package com.produit.produitservice.service;
+import com.produit.produitservice.exceptions.ProduitNotFoundException;
 import com.produit.produitservice.model.Produit;
 import com.produit.produitservice.repository.PorduitRepository;
 import lombok.RequiredArgsConstructor;
@@ -26,7 +27,7 @@ public class ProduitService {
     public Produit getProduitById(Long id) {
         Optional<Produit> optionalProduit= porduitRepository.findById(id);
         if(optionalProduit.isEmpty()){
-            throw new RuntimeException("Produit not found");
+            throw new ProduitNotFoundException("Produit not found");
         }
         return optionalProduit.get();
     }
@@ -34,7 +35,7 @@ public class ProduitService {
     public String deleteProduitById(Long id) {
         Optional<Produit> optionalProduit = porduitRepository.findById(id);
         if(optionalProduit.isEmpty()){
-            throw new RuntimeException("Produit not found");
+            throw new ProduitNotFoundException("Produit not found");
         }
         porduitRepository.delete(optionalProduit.get());
         return "Produit supprimé avec succès";
@@ -43,7 +44,7 @@ public class ProduitService {
     public Produit editProduit(Long id, Produit produit) {
         Optional<Produit> optionalProduit = porduitRepository.findById(id);
         if(optionalProduit.isEmpty()){
-            throw new RuntimeException("Produit not found");
+            throw new ProduitNotFoundException("Produit not found");
         }
         Produit produitAModifier = optionalProduit.get();
         produitAModifier.setName(produit.getName());
